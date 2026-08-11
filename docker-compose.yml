@@ -1,0 +1,43 @@
+services:
+
+  # =======================================================
+  # BACKEND - FASTAPI
+  # =======================================================
+  backend:
+    build:
+      # Use the whole project as the build context
+      # because backend.py needs technova_corpus
+      context: .
+      dockerfile: backend/Dockerfile
+
+    container_name: technova-backend
+
+    env_file:
+      - .env
+
+    ports:
+      - "8000:8000"
+
+    restart: unless-stopped
+
+
+  # =======================================================
+  # FRONTEND - STREAMLIT
+  # =======================================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: technova-frontend
+
+    environment:
+      BACKEND_URL: http://backend:8000
+
+    ports:
+      - "8501:8501"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped

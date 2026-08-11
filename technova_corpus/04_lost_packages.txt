@@ -1,0 +1,1 @@
+TechNova Lost Packages: A package is considered lost if it has not seen a tracking update in 7 days. Once verified, TechNova will dispatch a replacement immediately at no extra cost.

@@ -1,0 +1,1 @@
+FAQ: Account Password Recovery. If you forget your TechNova portal password, click 'Forgot Password' on the login screen. A reset link will be emailed. For security, this link expires in 15 minutes.

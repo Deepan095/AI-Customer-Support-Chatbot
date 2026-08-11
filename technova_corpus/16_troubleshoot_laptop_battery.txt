@@ -1,0 +1,1 @@
+Troubleshooting: Laptop Battery Draining Fast. First, check your task manager for high-CPU background apps. Ensure your screen brightness is below 70%. If the battery holds less than 2 hours of charge after 6 months, it may require a replacement.

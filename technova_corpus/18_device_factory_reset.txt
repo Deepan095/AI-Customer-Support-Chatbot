@@ -1,0 +1,1 @@
+Troubleshooting: Factory Reset. To factory reset a TechNova laptop, hold the F11 key during boot to access the recovery menu. Warning: This will erase all personal data. Back up your files before proceeding.

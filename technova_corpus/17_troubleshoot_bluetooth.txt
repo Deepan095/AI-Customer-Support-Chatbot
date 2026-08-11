@@ -1,0 +1,1 @@
+Troubleshooting: Smartwatch Bluetooth Pairing. If your smartwatch won't pair, first forget the device in your phone's Bluetooth settings. Restart both the phone and the watch, then attempt pairing via the TechNova App.
