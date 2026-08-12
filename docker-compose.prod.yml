@@ -1,0 +1,55 @@
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    container_name: technova-backend
+
+    env_file:
+      - .env
+
+    ports:
+      - "8000:8000"
+
+    restart: unless-stopped
+
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: technova-frontend
+
+    environment:
+      BACKEND_URL: http://backend:8000
+
+    ports:
+      - "8501:8501"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
+
+    networks:
+      - default
+      - traefik
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.technova.rule=Host(`dc095.tech`) || Host(`www.dc095.tech`)"
+      - "traefik.http.routers.technova.entrypoints=web,websecure"
+      - "traefik.http.routers.technova.tls=true"
+      - "traefik.http.routers.technova.tls.certresolver=mytlschallenge"
+      - "traefik.http.routers.technova.service=technova"
+      - "traefik.http.services.technova.loadbalancer.server.port=8501"
+      - "traefik.docker.network=n8n_default"
+
+
+networks:
+  traefik:
+    external: true
+    name: n8n_default
